@@ -10,16 +10,17 @@ public partial class Hammer : Node2D
 	[Export] public float AnimSpeed = 0.05f;
 	[Export] public float AnimRecoverSpeed = 0.15f;
 	
+	[Export] public Sprite2D HammerSprite;
+	
 	private Tween _tween;
 	
-	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		Input.MouseMode = Input.MouseModeEnum.Hidden;
 		Rotation = AnimBaseAngle;
+		HammerSprite.Offset = new Vector2(-HammerSprite.Texture.GetSize().X / 2, -HammerSprite.Texture.GetSize().Y);
 	}
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
 		GlobalPosition = GetGlobalMousePosition();
@@ -38,7 +39,7 @@ public partial class Hammer : Node2D
 		_tween?.Kill();
 
 		_tween = CreateTween();
-		_tween.TweenProperty(this, "rotation_degrees", AnimHitAngle, AnimSpeed).SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.In);
-		_tween.TweenProperty(this, "rotation_degrees", AnimBaseAngle, AnimRecoverSpeed).SetTrans(Tween.TransitionType.Back).SetEase(Tween.EaseType.Out);
+		_tween.TweenProperty(HammerSprite, "rotation_degrees", AnimHitAngle, AnimSpeed).SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.In);
+		_tween.TweenProperty(HammerSprite, "rotation_degrees", AnimBaseAngle, AnimRecoverSpeed).SetTrans(Tween.TransitionType.Back).SetEase(Tween.EaseType.Out);
 	}
 }
