@@ -1,108 +1,188 @@
-[gd_scene format=3 uid="uid://cj1tafl638acw"]
+[gd_scene format=3 uid="uid://baslgmrs8uqbc"]
 
 [ext_resource type="Script" uid="uid://buedqpvqidehk" path="res://Scenes/UI/Stat/Script/StatViewController.cs" id="1_cbw7t"]
+[ext_resource type="Texture2D" uid="uid://bwxn4j1raw4oj" path="res://Assets/Placeholders/close.png" id="2_logtb"]
+[ext_resource type="Script" uid="uid://mcp32ksmpc2f" path="res://Scenes/UI/Stat/Script/CloseButton.cs" id="3_n2m18"]
 
-[node name="Stat" type="Control" unique_id=1484029318 node_paths=PackedStringArray("Money", "MoleKilled", "BestCombo", "LastCombo", "BaseMultiplier", "HammerMultiplier", "MoleMultiplier")]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3ve06"]
+
+[node name="Stat" type="CanvasLayer" unique_id=504202040 node_paths=PackedStringArray("Money", "MoleKilled", "BestCombo", "LastCombo", "BaseMultiplier", "HammerMultiplier", "MoleMultiplier")]
 script = ExtResource("1_cbw7t")
-Money = NodePath("VBoxContainer/Money/Amount")
-MoleKilled = NodePath("VBoxContainer/Mole Killed/Amount")
-BestCombo = NodePath("VBoxContainer/Best Combo/Amount")
-LastCombo = NodePath("VBoxContainer/Last Combo/Amount")
-BaseMultiplier = NodePath("VBoxContainer/Base Multiplier/Amount")
-HammerMultiplier = NodePath("VBoxContainer/Hammer Multiplier/Amount")
-MoleMultiplier = NodePath("VBoxContainer/Mole multiplier/Amount")
+Money = NodePath("PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/Money/Amount")
+MoleKilled = NodePath("PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/Mole Killed/Amount")
+BestCombo = NodePath("PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/Best Combo/Amount")
+LastCombo = NodePath("PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/Last Combo/Amount")
+BaseMultiplier = NodePath("PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/Base Multiplier/Amount")
+HammerMultiplier = NodePath("PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/Hammer Multiplier/Amount")
+MoleMultiplier = NodePath("PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/Mole multiplier/Amount")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=851351059]
-layout_mode = 0
-offset_right = 350.0
-offset_bottom = 185.0
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1100230594]
+offset_right = 1155.0
+offset_bottom = 648.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_3ve06")
 
-[node name="Money" type="HBoxContainer" parent="VBoxContainer" unique_id=1719777562]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1574818026]
+layout_mode = 2
+theme_override_constants/margin_left = 45
+theme_override_constants/margin_top = 45
+theme_override_constants/margin_right = 45
+theme_override_constants/margin_bottom = 45
+
+[node name="ColorRect" type="ColorRect" parent="PanelContainer/MarginContainer" unique_id=528832250]
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.46666667, 0.35686275, 0.09803922, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=2017188270]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/Money" unique_id=2129215890]
+[node name="MarginContainer2" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1093181628]
 layout_mode = 2
+theme_override_constants/margin_top = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=746399685]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1289044093]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer" unique_id=787981859]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
+text = "Statistique"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Close" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer" unique_id=1228487467]
+custom_minimum_size = Vector2(35, 35)
+custom_maximum_size = Vector2(35, 35)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+theme_type_variation = &"FlatButton"
+icon = ExtResource("2_logtb")
+expand_icon = true
+script = ExtResource("3_n2m18")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=935328367]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer/MarginContainer" unique_id=759870651]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer" unique_id=714968658]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/MarginContainer" unique_id=1952875410]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Money" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=493932839]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/Money" unique_id=1729366094]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
 text = "Money :"
 
-[node name="Amount" type="Label" parent="VBoxContainer/Money" unique_id=272466429]
+[node name="Amount" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/Money" unique_id=592817026]
 layout_mode = 2
 size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 24
 text = "0"
 
-[node name="Mole Killed" type="HBoxContainer" parent="VBoxContainer" unique_id=953274374]
+[node name="Mole Killed" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1563461578]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/Mole Killed" unique_id=879928036]
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/Mole Killed" unique_id=1239005750]
 layout_mode = 2
+theme_override_font_sizes/font_size = 24
 text = "Mole Killed :"
 
-[node name="Amount" type="Label" parent="VBoxContainer/Mole Killed" unique_id=1128513321]
+[node name="Amount" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/Mole Killed" unique_id=392533122]
 layout_mode = 2
 size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 24
 text = "0"
 
-[node name="Best Combo" type="HBoxContainer" parent="VBoxContainer" unique_id=1091865104]
+[node name="Best Combo" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=835719360]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/Best Combo" unique_id=543854552]
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/Best Combo" unique_id=2124626256]
 layout_mode = 2
+theme_override_font_sizes/font_size = 24
 text = "Best Combo :"
 
-[node name="Amount" type="Label" parent="VBoxContainer/Best Combo" unique_id=921051784]
+[node name="Amount" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/Best Combo" unique_id=1492618872]
 layout_mode = 2
 size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 24
 text = "0"
 
-[node name="Last Combo" type="HBoxContainer" parent="VBoxContainer" unique_id=132178798]
+[node name="Last Combo" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=834445905]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/Last Combo" unique_id=1280500636]
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/Last Combo" unique_id=1432536072]
 layout_mode = 2
+theme_override_font_sizes/font_size = 24
 text = "Last Combo :"
 
-[node name="Amount" type="Label" parent="VBoxContainer/Last Combo" unique_id=13222419]
+[node name="Amount" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/Last Combo" unique_id=1147203796]
 layout_mode = 2
 size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 24
 text = "0"
 
-[node name="Base Multiplier" type="HBoxContainer" parent="VBoxContainer" unique_id=345666112]
+[node name="Base Multiplier" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=403686490]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/Base Multiplier" unique_id=136611490]
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/Base Multiplier" unique_id=585481701]
 layout_mode = 2
+theme_override_font_sizes/font_size = 24
 text = "Base Multiplier :"
 
-[node name="Amount" type="Label" parent="VBoxContainer/Base Multiplier" unique_id=314293056]
+[node name="Amount" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/Base Multiplier" unique_id=1038881907]
 layout_mode = 2
 size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 24
 text = "0"
 
-[node name="Hammer Multiplier" type="HBoxContainer" parent="VBoxContainer" unique_id=1975174010]
+[node name="Hammer Multiplier" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1365980595]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/Hammer Multiplier" unique_id=1003438290]
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/Hammer Multiplier" unique_id=2019447887]
 layout_mode = 2
+theme_override_font_sizes/font_size = 24
 text = "Hammer Multiplier :"
 
-[node name="Amount" type="Label" parent="VBoxContainer/Hammer Multiplier" unique_id=1939979877]
+[node name="Amount" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/Hammer Multiplier" unique_id=1924371720]
 layout_mode = 2
 size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 24
 text = "0"
 
-[node name="Mole multiplier" type="HBoxContainer" parent="VBoxContainer" unique_id=750992225]
+[node name="Mole multiplier" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=271835916]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/Mole multiplier" unique_id=939915969]
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/Mole multiplier" unique_id=1807937405]
 layout_mode = 2
+theme_override_font_sizes/font_size = 24
 text = "Mole multiplier :"
 
-[node name="Amount" type="Label" parent="VBoxContainer/Mole multiplier" unique_id=1775567258]
+[node name="Amount" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/Mole multiplier" unique_id=802535567]
 layout_mode = 2
 size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 24
 text = "0"
