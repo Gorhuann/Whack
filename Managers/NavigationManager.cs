@@ -9,6 +9,9 @@ public partial class NavigationManager : Node
     public Node rootScene { get; set; }
     public string previousScene {get; private set;}
     public Node currentScene {get; private set;}
+    
+    public Node currentPopup {get; private set;}
+    
     private Vector2 _previousPosition;
     
     public override void _Ready()
@@ -36,7 +39,20 @@ public partial class NavigationManager : Node
     {
         NavigateToScene(previousScene);
     }
-    
 
+    public void OpenPopup(PackedScene popup)
+    {
+        Input.MouseMode = Input.MouseModeEnum.Visible;
+
+        currentPopup = popup.Instantiate();
+        currentScene.AddChild(currentPopup);
+    }
+
+    public void ClosePopup()
+    {
+        Input.MouseMode = Input.MouseModeEnum.Hidden;
+        currentPopup.QueueFree();
+    }
+    
     public void NavigateToRoot() => GetTree().ChangeSceneToNode(rootScene);
 }
