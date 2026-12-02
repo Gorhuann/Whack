@@ -11,7 +11,8 @@ public partial class NavigationManager : Node
     public Node currentScene {get; private set;}
     
     public Node currentPopup {get; private set;}
-    
+    public bool IsPopupOpened { get; private set; }
+
     private Vector2 _previousPosition;
     
     public override void _Ready()
@@ -46,12 +47,14 @@ public partial class NavigationManager : Node
 
         currentPopup = popup.Instantiate();
         currentScene.AddChild(currentPopup);
+        IsPopupOpened = true;
     }
 
     public void ClosePopup()
     {
         Input.MouseMode = Input.MouseModeEnum.Hidden;
         currentPopup.QueueFree();
+        IsPopupOpened = false;
     }
     
     public void NavigateToRoot() => GetTree().ChangeSceneToNode(rootScene);
