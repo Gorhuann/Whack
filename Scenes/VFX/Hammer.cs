@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using Whack.Managers;
 
 namespace Whack.Scenes.VFX;
 
@@ -23,6 +24,7 @@ public partial class Hammer : Node2D
 
 	public override void _Process(double delta)
 	{
+		if (NavigationManager.instance.IsPopupOpened) return;
 		GlobalPosition = GetGlobalMousePosition();
 	}
 

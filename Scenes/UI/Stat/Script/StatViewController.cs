@@ -26,12 +26,5 @@ public partial class StatViewController : Node
         BaseMultiplier.SetText(StatManager.StatResource.BaseMultiplier.ToString());
         HammerMultiplier.SetText(StatManager.StatResource.HammerMultiplier.ToString());
         MoleMultiplier.SetText(StatManager.StatResource.MoleMultiplier.ToString());
-        
-        StatManager.OnMoneyChanged += HandleMoneyChanged;
-        StatManager.OnMoleKilledChanged += HandleMoleKilledChanged;
     }
-
-    private void HandleMoneyChanged() => Money.SetText(StatManager.StatResource.Money.ToString());
-    
-    private void HandleMoleKilledChanged() => MoleKilled.SetText(StatManager.StatResource.MoleKilled.ToString());
 }
