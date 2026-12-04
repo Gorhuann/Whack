@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://ctsxa6n741mci"]
+
+[ext_resource type="Texture2D" uid="uid://rr5py8l3w180" path="res://Assets/Placeholders/MARTO.png" id="1_eblyu"]
+[ext_resource type="Script" uid="uid://bvslnnfp856ho" path="res://Scenes/UI/SkillTree/SkillTreeViewController.cs" id="1_ict4s"]
+[ext_resource type="Script" uid="uid://dc36t4c8myucu" path="res://Scenes/UI/SkillTree/Skill/Script/Skill.cs" id="3_gdfec"]
+[ext_resource type="Texture2D" uid="uid://bkgwwvbmu2814" path="res://Assets/Placeholders/icon.png" id="4_dxj0v"]
+[ext_resource type="PackedScene" uid="uid://kuyu1wqwmyk0" path="res://Scenes/UI/SkillTree/Skill/SkillLine.tscn" id="5_35dap"]
+
+[node name="SkillTree" type="Node2D" unique_id=1267295477 node_paths=PackedStringArray("Camera", "ZoomSlider")]
+script = ExtResource("1_ict4s")
+Camera = NodePath("Camera2D")
+ZoomSlider = NodePath("CanvasLayer/VSlider")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2042016715]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4475.0
+offset_top = -4370.0
+offset_right = 4525.0
+offset_bottom = 4630.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.24524066, 0.16168422, 0.027952198, 1)
+
+[node name="Content" type="Control" parent="ColorRect" unique_id=1640171982]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="ColorRect/Content" unique_id=218517119]
+layout_mode = 0
+offset_left = 1830.0
+offset_top = 992.0
+offset_right = 2137.0
+offset_bottom = 1417.0
+texture = ExtResource("1_eblyu")
+
+[node name="TextureRect2" type="TextureRect" parent="ColorRect/Content" unique_id=1149080327]
+layout_mode = 0
+offset_left = 3193.0
+offset_top = 897.0
+offset_right = 3500.0
+offset_bottom = 1322.0
+texture = ExtResource("1_eblyu")
+
+[node name="TextureRect3" type="TextureRect" parent="ColorRect/Content" unique_id=1733967927]
+layout_mode = 0
+offset_left = 2759.0
+offset_top = 1505.0
+offset_right = 3066.0
+offset_bottom = 1930.0
+texture = ExtResource("1_eblyu")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2092906950]
+
+[node name="VSlider" type="VSlider" parent="CanvasLayer" unique_id=1910797028]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -79.0
+offset_top = -319.5
+offset_bottom = 319.5
+grow_horizontal = 0
+grow_vertical = 2
+min_value = 0.1
+max_value = 0.5
+step = 0.01
+value = 0.1
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1497504373]
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=1061593692]
+offset_left = -216.0
+offset_top = -105.0
+offset_right = -152.0
+offset_bottom = -41.0
+texture_normal = ExtResource("4_dxj0v")
+script = ExtResource("3_gdfec")
+Icon = ExtResource("4_dxj0v")
+SkillLineScene = ExtResource("5_35dap")
