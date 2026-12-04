@@ -29,7 +29,7 @@ public partial class Skill : TextureButton
                 if (_previousSkill != null)
                 {
                     _previousSkill.ItemRectChanged -= RefreshLinePoints;
-                    _previousSkill.TreeExiting -= RemoveLine;
+                    _previousSkill.TreeExiting -= HandlePreviousSkillRemoved;
                     _previousSkill = null;
                     RemoveLine();
                 }
@@ -39,17 +39,12 @@ public partial class Skill : TextureButton
 
             _previousSkill = value;
             _previousSkill.ItemRectChanged += RefreshLinePoints;
-            _previousSkill.TreeExiting += RemoveLine;
+            _previousSkill.TreeExiting += HandlePreviousSkillRemoved;
             CreateLine();
         }
     }
 
-    private void RemoveLine()
-    {
-        if (_line == null) return;
-        _line.QueueFree();
-        _line = null;
-    }
+    private void HandlePreviousSkillRemoved() => PreviousSkill = null;
 
     private bool _unlocked;
 
@@ -75,7 +70,7 @@ public partial class Skill : TextureButton
 
     private void CreateLine()
     {
-        if (GetChildCount() > 0)
+        if (GetChildCount() > 0 && Engine.IsEditorHint())
             RemoveChild(GetChild(0));
 
         _line = SkillLineScene.Instantiate<Line2D>();
@@ -85,9 +80,18 @@ public partial class Skill : TextureButton
         AddChild(_line);
     }
 
+    private void RemoveLine()
+    {
+        if (_line == null) return;
+        _line.QueueFree();
+        _line = null;
+    }
+
     public override void _ExitTree()
     {
-        _previousSkill.ItemRectChanged -= RefreshLinePoints;
+        if (_previousSkill != null)
+            _previousSkill.ItemRectChanged -= RefreshLinePoints;
+
         RemoveLine();
         base._ExitTree();
     }
