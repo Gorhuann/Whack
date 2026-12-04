@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="YggdrasilRegistry" format=3 uid="uid://wh37vbb8pgpn"]
+
+[ext_resource type="Script" uid="uid://f8j2ty6n8q1d" path="res://addons/yggdrasil/scripts/resources/yggdrasil_registry.gd" id="1_t36cu"]
+
+[resource]
+script = ExtResource("1_t36cu")
+groups = []
