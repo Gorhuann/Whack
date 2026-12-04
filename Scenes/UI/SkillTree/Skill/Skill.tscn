@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c422cltnaoflq"]
+
+[ext_resource type="Texture2D" uid="uid://bkgwwvbmu2814" path="res://Assets/Placeholders/icon.png" id="1_cmt40"]
+[ext_resource type="Script" uid="uid://dc36t4c8myucu" path="res://Scenes/UI/SkillTree/Skill/Script/Skill.cs" id="2_eo2jh"]
+
+[node name="Skill" type="TextureButton" unique_id=304791003 node_paths=PackedStringArray("_line")]
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("1_cmt40")
+script = ExtResource("2_eo2jh")
+Icon = ExtResource("1_cmt40")
+_line = NodePath("Line2D")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1945033822]
+z_index = -1
+position = Vector2(32, 32)

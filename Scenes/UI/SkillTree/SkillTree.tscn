@@ -2,9 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://rr5py8l3w180" path="res://Assets/Placeholders/MARTO.png" id="1_eblyu"]
 [ext_resource type="Script" uid="uid://bvslnnfp856ho" path="res://Scenes/UI/SkillTree/SkillTreeViewController.cs" id="1_ict4s"]
-[ext_resource type="Script" uid="uid://dc36t4c8myucu" path="res://Scenes/UI/SkillTree/Skill/Script/Skill.cs" id="3_gdfec"]
-[ext_resource type="Texture2D" uid="uid://bkgwwvbmu2814" path="res://Assets/Placeholders/icon.png" id="4_dxj0v"]
-[ext_resource type="PackedScene" uid="uid://kuyu1wqwmyk0" path="res://Scenes/UI/SkillTree/Skill/SkillLine.tscn" id="5_35dap"]
+[ext_resource type="PackedScene" uid="uid://c422cltnaoflq" path="res://Scenes/UI/SkillTree/Skill/Skill.tscn" id="3_gdfec"]
 
 [node name="SkillTree" type="Node2D" unique_id=1267295477 node_paths=PackedStringArray("Camera", "ZoomSlider")]
 script = ExtResource("1_ict4s")
@@ -12,15 +10,16 @@ Camera = NodePath("Camera2D")
 ZoomSlider = NodePath("CanvasLayer/VSlider")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=2042016715]
+z_index = -2
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -4475.0
-offset_top = -4370.0
-offset_right = 4525.0
-offset_bottom = 4630.0
+offset_left = -4398.0
+offset_top = -4341.0
+offset_right = 4602.0
+offset_bottom = 4659.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.24524066, 0.16168422, 0.027952198, 1)
@@ -74,32 +73,15 @@ value = 0.1
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1497504373]
 
-[node name="Salut" type="TextureButton" parent="." unique_id=366683139]
-offset_right = 40.0
-offset_bottom = 40.0
-texture_normal = ExtResource("4_dxj0v")
-script = ExtResource("3_gdfec")
-Icon = ExtResource("4_dxj0v")
-SkillLineScene = ExtResource("5_35dap")
+[node name="Skill" parent="." unique_id=304791003 instance=ExtResource("3_gdfec")]
+offset_left = -142.0
+offset_top = 23.0
+offset_right = -78.0
+offset_bottom = 87.0
 
-[node name="Bonjour" type="TextureButton" parent="." unique_id=1810435822 node_paths=PackedStringArray("PreviousSkill")]
-offset_left = 200.0
-offset_top = -221.0
-offset_right = 264.0
-offset_bottom = -157.0
-texture_normal = ExtResource("4_dxj0v")
-script = ExtResource("3_gdfec")
-Icon = ExtResource("4_dxj0v")
-SkillLineScene = ExtResource("5_35dap")
-PreviousSkill = NodePath("../Salut")
-
-[node name="Hello" type="TextureButton" parent="." unique_id=1827422441 node_paths=PackedStringArray("PreviousSkill")]
-offset_left = -230.0
-offset_top = -193.0
-offset_right = -166.0
-offset_bottom = -129.0
-texture_normal = ExtResource("4_dxj0v")
-script = ExtResource("3_gdfec")
-Icon = ExtResource("4_dxj0v")
-SkillLineScene = ExtResource("5_35dap")
-PreviousSkill = NodePath("../Salut")
+[node name="Skill" parent="Skill" unique_id=972868041 instance=ExtResource("3_gdfec")]
+layout_mode = 0
+offset_left = 234.0
+offset_top = -213.0
+offset_right = 298.0
+offset_bottom = -149.0

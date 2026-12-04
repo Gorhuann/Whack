@@ -14,37 +14,8 @@ public partial class Skill : TextureButton
 
     private Skill _previousSkill;
 
-    [Export] public PackedScene SkillLineScene { get; set; }
-
-    private Line2D _line;
-
     [Export]
-    public Skill PreviousSkill
-    {
-        get => _previousSkill;
-        set
-        {
-            if (value == null)
-            {
-                if (_previousSkill != null)
-                {
-                    _previousSkill.ItemRectChanged -= RefreshLinePoints;
-                    _previousSkill.TreeExiting -= HandlePreviousSkillRemoved;
-                    _previousSkill = null;
-                    RemoveLine();
-                }
-
-                return;
-            }
-
-            _previousSkill = value;
-            _previousSkill.ItemRectChanged += RefreshLinePoints;
-            _previousSkill.TreeExiting += HandlePreviousSkillRemoved;
-            CreateLine();
-        }
-    }
-
-    private void HandlePreviousSkillRemoved() => PreviousSkill = null;
+    private Line2D _line;
 
     private bool _unlocked;
 
@@ -57,42 +28,28 @@ public partial class Skill : TextureButton
     {
         base._Ready();
         ItemRectChanged += RefreshLinePoints;
-        RefreshLinePoints();
+
+        if (GetParent() is Skill skill)
+        {
+            _previousSkill = skill;
+            _previousSkill.ItemRectChanged += RefreshLinePoints;
+            CreateLine();
+        }
     }
 
     private void RefreshLinePoints()
     {
-        if (_line == null) return;
+        if (_previousSkill == null) return;
         if (_line.Points.Length > 1)
             _line.RemovePoint(1);
-        _line.AddPoint(new Vector2(PreviousSkill.GlobalPosition.X - GlobalPosition.X, PreviousSkill.Position.Y - GlobalPosition.Y));
+        _line.AddPoint(new Vector2(_previousSkill.GlobalPosition.X - GlobalPosition.X, _previousSkill.Position.Y - GlobalPosition.Y));
     }
 
     private void CreateLine()
     {
-        if (GetChildCount() > 0 && Engine.IsEditorHint())
-            RemoveChild(GetChild(0));
-
-        _line = SkillLineScene.Instantiate<Line2D>();
-        _line.Position = Size / 2;
         _line.AddPoint(new Vector2(0, 0));
         RefreshLinePoints();
-        AddChild(_line);
     }
 
-    private void RemoveLine()
-    {
-        if (_line == null) return;
-        _line.QueueFree();
-        _line = null;
-    }
-
-    public override void _ExitTree()
-    {
-        if (_previousSkill != null)
-            _previousSkill.ItemRectChanged -= RefreshLinePoints;
-
-        RemoveLine();
-        base._ExitTree();
-    }
+    private void RemoveLine() => _line.RemovePoint(1);
 }
