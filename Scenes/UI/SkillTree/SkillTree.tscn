@@ -73,15 +73,14 @@ value = 0.1
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1497504373]
 
-[node name="Skill" parent="." unique_id=304791003 instance=ExtResource("3_gdfec")]
-offset_left = -142.0
-offset_top = 23.0
-offset_right = -78.0
-offset_bottom = 87.0
+[node name="Salut" parent="." unique_id=304791003 instance=ExtResource("3_gdfec")]
+offset_left = -275.0
+offset_top = -85.0
+offset_right = -211.0
+offset_bottom = -21.0
 
-[node name="Skill" parent="Skill" unique_id=972868041 instance=ExtResource("3_gdfec")]
+[node name="Bonjour" parent="Salut" unique_id=972868041 instance=ExtResource("3_gdfec")]
 layout_mode = 0
-offset_left = 234.0
-offset_top = -213.0
-offset_right = 298.0
-offset_bottom = -149.0
+offset_left = 589.0
+offset_right = 653.0
+offset_bottom = 64.0

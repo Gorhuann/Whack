@@ -12,10 +12,11 @@ public partial class Skill : TextureButton
         set => TextureNormal = value;
     }
 
+    [Export] private ColorRect LockedColor { get; set; }
+
     private Skill _previousSkill;
 
-    [Export]
-    private Line2D _line;
+    [Export] private Line2D _line;
 
     private bool _unlocked;
 
@@ -35,7 +36,16 @@ public partial class Skill : TextureButton
             _previousSkill.ItemRectChanged += RefreshLinePoints;
             CreateLine();
         }
+
+        LockedColor.SetVisible(!_unlocked);
+
+        MouseEntered += HandleHover;
+        MouseExited += HandleExited;
     }
+
+    private void HandleHover() => LockedColor.SetVisible(false);
+
+    private void HandleExited() => LockedColor.SetVisible(!_unlocked);
 
     private void RefreshLinePoints()
     {
