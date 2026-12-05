@@ -8,6 +8,6 @@ public partial class CloseButton : Button
     public override void _Pressed()
     {
         base._Pressed();
-        NavigationManager.instance.ClosePopup();
+        NavigationManager.instance.NavigateToPrevious();
     }
 }

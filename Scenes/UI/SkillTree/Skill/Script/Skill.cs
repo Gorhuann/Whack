@@ -1,5 +1,6 @@
 using Godot;
 using Godot.Collections;
+using Whack.Managers;
 
 namespace Whack.Scenes.UI.SkillTree.Skill.Script;
 
@@ -21,6 +22,8 @@ public partial class Skill : TextureButton
     
     private Skill _previousSkill;
 
+    private int _level;
+    
     private bool _unlocked;
 
     public Skill()
@@ -31,6 +34,7 @@ public partial class Skill : TextureButton
     public override void _Ready()
     {
         base._Ready();
+        _level = 0;
         ItemRectChanged += RefreshLinePoints;
 
         if (GetParent() is Skill skill)
@@ -44,6 +48,19 @@ public partial class Skill : TextureButton
 
         MouseEntered += HandleHover;
         MouseExited += HandleExited;
+        Pressed += HandlePressed;
+    }
+
+    private void HandlePressed()
+    {
+        GD.Print($"Skill unlocked : {Name}");
+        if(!_unlocked) _unlocked = true;
+        LockedColor.SetVisible(true);
+
+        foreach (var categoryAmount in Actions[_level].CategoryAmount)
+            StatManager.Instance.ChangeStat(Actions[_level].Verb, categoryAmount.Key, categoryAmount.Value);
+        
+        _level++;
     }
 
     private void HandleHover() => LockedColor.SetVisible(false);

@@ -2,8 +2,9 @@
 
 [ext_resource type="Script" uid="uid://d3qeiasukbvr6" path="res://Scenes/MoleMachine/MoleMachine.cs" id="1_jr1cq"]
 [ext_resource type="PackedScene" uid="uid://dkwedjmdp50lj" path="res://Scenes/Holes/Hole.tscn" id="1_uv8pj"]
-[ext_resource type="Script" uid="uid://bq4ide7ell04w" path="res://Scenes/MoleMachine/Script/StatButton.cs" id="3_kk3j8"]
-[ext_resource type="PackedScene" uid="uid://baslgmrs8uqbc" path="res://Scenes/UI/Stat/Stat.tscn" id="4_dv8yl"]
+[ext_resource type="PackedScene" uid="uid://ctsxa6n741mci" path="res://Scenes/UI/SkillTree/SkillTree.tscn" id="4_dv8yl"]
+[ext_resource type="Script" uid="uid://bq4ide7ell04w" path="res://Scenes/MoleMachine/Script/NavigateButton.cs" id="5_jgxid"]
+[ext_resource type="PackedScene" uid="uid://baslgmrs8uqbc" path="res://Scenes/UI/Stat/Stat.tscn" id="5_jsysk"]
 
 [node name="MoleMachine" type="Node2D" unique_id=104650665 node_paths=PackedStringArray("Holes")]
 script = ExtResource("1_jr1cq")
@@ -66,12 +67,23 @@ offset_bottom = 328.56
 mouse_filter = 2
 color = Color(0.20784314, 0.4392157, 0.15294118, 1)
 
-[node name="Button" type="Button" parent="." unique_id=539646882]
+[node name="SkillPanel" type="Button" parent="." unique_id=1179632481]
+offset_left = -570.0
+offset_top = 201.0
+offset_right = -439.0
+offset_bottom = 254.0
+theme_override_font_sizes/font_size = 32
+text = "Skill"
+script = ExtResource("5_jgxid")
+SceneToGo = ExtResource("4_dv8yl")
+
+[node name="StatPanel" type="Button" parent="." unique_id=539646882]
 offset_left = -570.0
 offset_top = 266.0
 offset_right = -439.0
 offset_bottom = 319.0
 theme_override_font_sizes/font_size = 32
 text = "Statistic"
-script = ExtResource("3_kk3j8")
-StateScene = ExtResource("4_dv8yl")
+script = ExtResource("5_jgxid")
+IsPopup = true
+SceneToGo = ExtResource("5_jsysk")

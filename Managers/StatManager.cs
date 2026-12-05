@@ -1,6 +1,6 @@
 using System;
 using Godot;
-using Godot.Collections;
+using Whack.Scenes.UI.SkillTree.Skill;
 using Whack.Scenes.UI.Stat.Script;
 
 namespace Whack.Managers;
@@ -11,13 +11,12 @@ public partial class StatManager : Node
 
     public StatResource StatResource { get; private set; }
 
-    private Dictionary<StatCategory, float> amount => StatResource.Amount;
-    
     public override void _Ready()
     {
         base._Ready();
         Instance = this;
     }
+
     public void SetupStatResource(StatResource newStatResource)
     {
         StatResource = newStatResource;
@@ -25,8 +24,24 @@ public partial class StatManager : Node
 
     public void IncreaseMoney()
     {
-        amount[StatCategory.Money] = (float)Math.Round(amount[StatCategory.Money] + amount[StatCategory.BaseMultiplier] * amount[StatCategory.HammerMultiplier] * amount[StatCategory.MoleMultiplier], 2);
+        StatResource.Amount[StatCategory.Money] = (float)Math.Round(StatResource.Amount[StatCategory.Money]
+                                                                    + StatResource.Amount[StatCategory.BaseMultiplier]
+                                                                    * StatResource.Amount[StatCategory.HammerMultiplier]
+                                                                    * StatResource.Amount[StatCategory.MoleMultiplier], 2);
     }
 
-    public void IncreaseMoleKilled() => amount[StatCategory.MoleKilled]++;
+    public void ChangeStat(SkillVerb verb, StatCategory category, float amount)
+    {
+        switch (verb)
+        {
+            case SkillVerb.Increase:
+                StatResource.Amount[category] += amount;
+                break;
+            case SkillVerb.Decrease:
+                StatResource.Amount[category] -= amount;
+                break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(verb), verb, null);
+        }
+    }
 }

@@ -1,5 +1,8 @@
+using System;
 using Godot;
 using Whack.Managers;
+using Whack.Scenes.UI.SkillTree.Skill;
+using Whack.Scenes.UI.Stat.Script;
 
 namespace Whack.Moles.Script;
 
@@ -9,6 +12,7 @@ public abstract partial class AbstractMole : Area2D
     private CameraManager CameraManager => CameraManager.Instance;
 
     private bool _isDying;
+    public event Action HasDied;
     private Tween _dyingTween;
     private Tween _ascendingTween;
 
@@ -53,7 +57,7 @@ public abstract partial class AbstractMole : Area2D
 
         CameraManager.Shake();
         StatManager.IncreaseMoney();
-        StatManager.IncreaseMoleKilled();
+        StatManager.ChangeStat(SkillVerb.Increase, StatCategory.MoleKilled, 1);
 
         _ascendingTween?.Kill();
         _dyingTween?.Kill();
@@ -61,5 +65,7 @@ public abstract partial class AbstractMole : Area2D
         _dyingTween.TweenProperty(this, "position", new Vector2(_startPosition.X, _startPosition.Y + _jumpDistance), 1).SetTrans(Tween.TransitionType.Bounce).SetEase(Tween.EaseType.Out);
         _dyingTween.TweenInterval(GD.RandRange(0.0, 5.0));
         _dyingTween.TweenCallback(Callable.From(QueueFree));
+        if (HasDied != null) 
+            _dyingTween.TweenCallback(Callable.From(HasDied.Invoke));
     }
 }
