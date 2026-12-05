@@ -3,14 +3,25 @@
 [ext_resource type="Texture2D" uid="uid://bkgwwvbmu2814" path="res://Assets/Placeholders/icon.png" id="1_cmt40"]
 [ext_resource type="Script" uid="uid://dc36t4c8myucu" path="res://Scenes/UI/SkillTree/Skill/Script/Skill.cs" id="2_eo2jh"]
 
-[node name="Skill" type="TextureButton" unique_id=304791003 node_paths=PackedStringArray("_line")]
+[node name="Skill" type="TextureButton" unique_id=304791003 node_paths=PackedStringArray("LockedColor", "_line")]
 offset_right = 40.0
 offset_bottom = 40.0
 texture_normal = ExtResource("1_cmt40")
 script = ExtResource("2_eo2jh")
 Icon = ExtResource("1_cmt40")
+LockedColor = NodePath("ColorRect")
 _line = NodePath("Line2D")
 
 [node name="Line2D" type="Line2D" parent="." unique_id=1945033822]
 z_index = -1
 position = Vector2(32, 32)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1827556371]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.36078432)
