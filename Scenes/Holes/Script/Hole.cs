@@ -33,13 +33,11 @@ public partial class Hole : Node
         Mole = _moleList.ConcreteMole[index].Scene.Instantiate<AbstractMole>();
         AddChild(Mole);
         MoveChild(Mole, 1);
-        Mole.TreeExited += HandleMoleDied;
+        Mole.HasDied += HandleMoleDied;
     }
 
     private void HandleMoleDied()
     {
-        Mole.TreeExited -= HandleMoleDied;
-        Mole.QueueFree();
         CreateRandomMole();
     }
 }

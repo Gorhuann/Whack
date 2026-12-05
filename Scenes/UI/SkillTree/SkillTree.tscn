@@ -2,8 +2,17 @@
 
 [ext_resource type="Texture2D" uid="uid://rr5py8l3w180" path="res://Assets/Placeholders/MARTO.png" id="1_eblyu"]
 [ext_resource type="Script" uid="uid://bvslnnfp856ho" path="res://Scenes/UI/SkillTree/SkillTreeViewController.cs" id="1_ict4s"]
+[ext_resource type="Texture2D" uid="uid://bwxn4j1raw4oj" path="res://Assets/Placeholders/close.png" id="3_04h42"]
 [ext_resource type="PackedScene" uid="uid://c422cltnaoflq" path="res://Scenes/UI/SkillTree/Skill/Skill.tscn" id="3_gdfec"]
 [ext_resource type="Script" uid="uid://bc4le1c4l6jst" path="res://Scenes/UI/SkillTree/Skill/SkillAction.cs" id="4_dxj0v"]
+[ext_resource type="Script" uid="uid://mcp32ksmpc2f" path="res://Scenes/UI/Stat/Script/CloseButton.cs" id="4_uppph"]
+
+[sub_resource type="Resource" id="Resource_dxj0v"]
+script = ExtResource("4_dxj0v")
+CategoryAmount = Dictionary[int, float]({
+4: 0.25
+})
+metadata/_custom_type_script = "uid://bc4le1c4l6jst"
 
 [sub_resource type="Resource" id="Resource_310n5"]
 script = ExtResource("4_dxj0v")
@@ -15,7 +24,7 @@ metadata/_custom_type_script = "uid://bc4le1c4l6jst"
 [node name="SkillTree" type="Node2D" unique_id=1267295477 node_paths=PackedStringArray("Camera", "ZoomSlider")]
 script = ExtResource("1_ict4s")
 Camera = NodePath("Camera2D")
-ZoomSlider = NodePath("CanvasLayer/VSlider")
+ZoomSlider = NodePath("CanvasLayer/VBoxContainer/VSlider")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=2042016715]
 z_index = -2
@@ -63,17 +72,30 @@ texture = ExtResource("1_eblyu")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2092906950]
 
-[node name="VSlider" type="VSlider" parent="CanvasLayer" unique_id=1910797028]
-anchors_preset = 6
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=391443531]
+anchors_preset = 11
 anchor_left = 1.0
-anchor_top = 0.5
 anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -79.0
-offset_top = -319.5
-offset_bottom = 319.5
+anchor_bottom = 1.0
+offset_left = -35.0
 grow_horizontal = 0
 grow_vertical = 2
+
+[node name="Close" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1103823981]
+custom_minimum_size = Vector2(35, 35)
+custom_maximum_size = Vector2(35, 35)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+theme_type_variation = &"FlatButton"
+icon = ExtResource("3_04h42")
+expand_icon = true
+script = ExtResource("4_uppph")
+
+[node name="VSlider" type="VSlider" parent="CanvasLayer/VBoxContainer" unique_id=1910797028]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
 min_value = 0.1
 max_value = 0.5
 step = 0.01
@@ -86,7 +108,7 @@ offset_left = 227.0
 offset_top = 111.0
 offset_right = 291.0
 offset_bottom = 175.0
-Actions = []
+Actions = [SubResource("Resource_dxj0v")]
 
 [node name="Bonjour" parent="Salut" unique_id=972868041 instance=ExtResource("3_gdfec")]
 layout_mode = 0

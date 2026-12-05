@@ -38,7 +38,14 @@ public partial class NavigationManager : Node
 
     public void NavigateToPrevious()
     {
-        NavigateToScene(previousScene);
+        if (IsPopupOpened)
+        {
+            Input.MouseMode = Input.MouseModeEnum.Hidden;
+            currentPopup.QueueFree();
+            IsPopupOpened = false;
+        }
+        else
+            NavigateToScene(previousScene);
     }
 
     public void OpenPopup(PackedScene popup)
@@ -50,12 +57,5 @@ public partial class NavigationManager : Node
         IsPopupOpened = true;
     }
 
-    public void ClosePopup()
-    {
-        Input.MouseMode = Input.MouseModeEnum.Hidden;
-        currentPopup.QueueFree();
-        IsPopupOpened = false;
-    }
-    
     public void NavigateToRoot() => GetTree().ChangeSceneToNode(rootScene);
 }
