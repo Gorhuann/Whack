@@ -1,5 +1,6 @@
 using System;
 using Godot;
+using Godot.Collections;
 using Whack.Scenes.UI.Stat.Script;
 
 namespace Whack.Managers;
@@ -10,8 +11,7 @@ public partial class StatManager : Node
 
     public StatResource StatResource { get; private set; }
 
-    public event Action OnMoneyChanged;
-    public event Action OnMoleKilledChanged;
+    private Dictionary<StatCategory, float> amount => StatResource.Amount;
     
     public override void _Ready()
     {
@@ -25,13 +25,8 @@ public partial class StatManager : Node
 
     public void IncreaseMoney()
     {
-        StatResource.Money = (float)Math.Round(StatResource.Money + StatResource.BaseMultiplier * StatResource.HammerMultiplier * StatResource.MoleMultiplier, 2);
-        OnMoneyChanged?.Invoke();
+        amount[StatCategory.Money] = (float)Math.Round(amount[StatCategory.Money] + amount[StatCategory.BaseMultiplier] * amount[StatCategory.HammerMultiplier] * amount[StatCategory.MoleMultiplier], 2);
     }
 
-    public void IncreaseMoleKilled()
-    {
-        StatResource.MoleKilled++;
-        OnMoleKilledChanged?.Invoke();
-    }
+    public void IncreaseMoleKilled() => amount[StatCategory.MoleKilled]++;
 }

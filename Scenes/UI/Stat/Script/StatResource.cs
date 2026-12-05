@@ -1,28 +1,17 @@
 using Godot;
+using Godot.Collections;
 
 namespace Whack.Scenes.UI.Stat.Script;
 
 [GlobalClass]
 public partial class StatResource : Resource
 {
-    [Export] public float Money { get; set; } 
-    [Export] public int MoleKilled { get; set; }
-    [Export] public int BestCombo { get; set; }
-    [Export] public int LastCombo { get; set; }
-    [Export] public float BaseMultiplier { get; set; }
-    [Export] public float HammerMultiplier { get; set; }
-    [Export] public float MoleMultiplier { get; set; }
-    
-    public StatResource() : this(0, 0, 0, 0, 0, 0, 0) {}
+    [Export] public Dictionary<StatCategory, float> Amount; 
 
-    public StatResource(int money, int moleKilled, int bestCombo, int lastCombo, float baseMultiplier, float hammerMultiplier, float moleMultiplier)
+    public StatResource() : this(new Dictionary<StatCategory, float>()) {}
+
+    public StatResource(Dictionary<StatCategory, float> statAmount)
     {
-        Money = money;
-        MoleKilled = moleKilled;
-        BestCombo = bestCombo;
-        LastCombo = lastCombo;
-        BaseMultiplier = baseMultiplier;
-        HammerMultiplier = hammerMultiplier;
-        MoleMultiplier = moleMultiplier;
+        Amount = statAmount;
     }
 }
