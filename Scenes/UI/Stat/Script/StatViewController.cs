@@ -19,12 +19,12 @@ public partial class StatViewController : Node
     {
         base._Ready();
         
-        Money.SetText(StatManager.StatResource.Money.ToString());
-        MoleKilled.SetText(StatManager.StatResource.MoleKilled.ToString());
-        BestCombo.SetText(StatManager.StatResource.BestCombo.ToString());
-        LastCombo.SetText(StatManager.StatResource.LastCombo.ToString());
-        BaseMultiplier.SetText(StatManager.StatResource.BaseMultiplier.ToString());
-        HammerMultiplier.SetText(StatManager.StatResource.HammerMultiplier.ToString());
-        MoleMultiplier.SetText(StatManager.StatResource.MoleMultiplier.ToString());
+        Money.SetText(StatManager.StatResource.Amount[StatCategory.Money].ToString());
+        MoleKilled.SetText(StatManager.StatResource.Amount[StatCategory.MoleKilled].ToString());
+        BestCombo.SetText(StatManager.StatResource.Amount[StatCategory.BestCombo].ToString());
+        LastCombo.SetText(StatManager.StatResource.Amount[StatCategory.LastCombo].ToString());
+        BaseMultiplier.SetText(StatManager.StatResource.Amount[StatCategory.BaseMultiplier].ToString());
+        HammerMultiplier.SetText(StatManager.StatResource.Amount[StatCategory.HammerMultiplier].ToString());
+        MoleMultiplier.SetText(StatManager.StatResource.Amount[StatCategory.MoleMultiplier].ToString());
     }
 }

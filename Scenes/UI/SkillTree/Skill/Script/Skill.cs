@@ -1,4 +1,5 @@
 using Godot;
+using Godot.Collections;
 
 namespace Whack.Scenes.UI.SkillTree.Skill.Script;
 
@@ -14,9 +15,11 @@ public partial class Skill : TextureButton
 
     [Export] private ColorRect LockedColor { get; set; }
 
-    private Skill _previousSkill;
-
     [Export] private Line2D _line;
+    
+    [Export] private Array<SkillAction> Actions { get; set; }
+    
+    private Skill _previousSkill;
 
     private bool _unlocked;
 

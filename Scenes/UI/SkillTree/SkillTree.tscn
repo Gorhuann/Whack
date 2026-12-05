@@ -3,6 +3,14 @@
 [ext_resource type="Texture2D" uid="uid://rr5py8l3w180" path="res://Assets/Placeholders/MARTO.png" id="1_eblyu"]
 [ext_resource type="Script" uid="uid://bvslnnfp856ho" path="res://Scenes/UI/SkillTree/SkillTreeViewController.cs" id="1_ict4s"]
 [ext_resource type="PackedScene" uid="uid://c422cltnaoflq" path="res://Scenes/UI/SkillTree/Skill/Skill.tscn" id="3_gdfec"]
+[ext_resource type="Script" uid="uid://bc4le1c4l6jst" path="res://Scenes/UI/SkillTree/Skill/SkillAction.cs" id="4_dxj0v"]
+
+[sub_resource type="Resource" id="Resource_310n5"]
+script = ExtResource("4_dxj0v")
+CategoryAmount = Dictionary[int, float]({
+0: 0.0
+})
+metadata/_custom_type_script = "uid://bc4le1c4l6jst"
 
 [node name="SkillTree" type="Node2D" unique_id=1267295477 node_paths=PackedStringArray("Camera", "ZoomSlider")]
 script = ExtResource("1_ict4s")
@@ -74,13 +82,15 @@ value = 0.1
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1497504373]
 
 [node name="Salut" parent="." unique_id=304791003 instance=ExtResource("3_gdfec")]
-offset_left = -275.0
-offset_top = -85.0
-offset_right = -211.0
-offset_bottom = -21.0
+offset_left = 227.0
+offset_top = 111.0
+offset_right = 291.0
+offset_bottom = 175.0
+Actions = []
 
 [node name="Bonjour" parent="Salut" unique_id=972868041 instance=ExtResource("3_gdfec")]
 layout_mode = 0
-offset_left = 589.0
-offset_right = 653.0
-offset_bottom = 64.0
+offset_top = -239.0
+offset_right = 64.0
+offset_bottom = -175.0
+Actions = [SubResource("Resource_310n5")]
