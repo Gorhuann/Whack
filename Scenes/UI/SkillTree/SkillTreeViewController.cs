@@ -1,9 +1,11 @@
 using Godot;
-using System;
+
+namespace Whack.Scenes.UI.SkillTree;
 
 public partial class SkillTreeViewController : Node2D
 {
     [Export] public Camera2D Camera { get; set; }
+    
     [Export] public ColorRect Background { get; set; }
     
     [Export] public Slider ZoomSlider { get; set; }
@@ -15,31 +17,28 @@ public partial class SkillTreeViewController : Node2D
     {
         base._Ready();
         ZoomSlider.ValueChanged += HandleZoomChanged;
+        Background.GuiInput += HandleBackgroundClicked;
     }
 
-    private void HandleZoomChanged(double value)
+    private void HandleBackgroundClicked(InputEvent @event)
     {
-        Camera.Zoom = new Vector2((float)value, (float)value);
-    }
-
-    public override void _Process(double delta)
-    {
-        base._Process(delta);
-        
-        if (Input.IsActionJustPressed("mouse_left") && !_StartedMovement)
+        if (@event.IsActionPressed("mouse_left") && !_StartedMovement)
         {
             _StartedMovement = true;
             _startMousePosition = GetGlobalMousePosition();
         }
         
-        else if (_StartedMovement)
-        {
-            Camera.GlobalPosition += _startMousePosition - GetGlobalMousePosition();
-        }
-
-        if (Input.IsActionJustReleased("mouse_left"))
+        if (@event.IsActionReleased("mouse_left"))
         {
             _StartedMovement = false;
         }
+        
+        if (_StartedMovement)
+            Camera.GlobalPosition += _startMousePosition - GetGlobalMousePosition();
+    }
+
+    private void HandleZoomChanged(double value)
+    {
+        Camera.Zoom = new Vector2((float)value, (float)value);
     }
 }
