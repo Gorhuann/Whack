@@ -13,9 +13,10 @@ CategoryAmount = Dictionary[int, float]({
 })
 metadata/_custom_type_script = "uid://bc4le1c4l6jst"
 
-[node name="SkillTree" type="Node2D" unique_id=1267295477 node_paths=PackedStringArray("Camera", "ZoomSlider")]
+[node name="SkillTree" type="Node2D" unique_id=1267295477 node_paths=PackedStringArray("Camera", "Background", "ZoomSlider")]
 script = ExtResource("1_ict4s")
 Camera = NodePath("Camera2D")
+Background = NodePath("ColorRect")
 ZoomSlider = NodePath("CanvasLayer/VBoxContainer/VSlider")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=2042016715]
@@ -40,6 +41,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 
 [node name="Salut" parent="ColorRect/Content" unique_id=304791003 instance=ExtResource("3_gdfec")]
 z_index = 2
@@ -56,6 +58,7 @@ offset_left = -214.0
 offset_top = -203.0
 offset_right = -150.0
 offset_bottom = -139.0
+Actions = []
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2092906950]
 
