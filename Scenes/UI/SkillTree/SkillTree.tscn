@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://ctsxa6n741mci"]
 
-[ext_resource type="Texture2D" uid="uid://rr5py8l3w180" path="res://Assets/Placeholders/MARTO.png" id="1_eblyu"]
 [ext_resource type="Script" uid="uid://bvslnnfp856ho" path="res://Scenes/UI/SkillTree/SkillTreeViewController.cs" id="1_ict4s"]
 [ext_resource type="Texture2D" uid="uid://bwxn4j1raw4oj" path="res://Assets/Placeholders/close.png" id="3_04h42"]
 [ext_resource type="PackedScene" uid="uid://c422cltnaoflq" path="res://Scenes/UI/SkillTree/Skill/Skill.tscn" id="3_gdfec"]
@@ -11,13 +10,6 @@
 script = ExtResource("4_dxj0v")
 CategoryAmount = Dictionary[int, float]({
 4: 0.25
-})
-metadata/_custom_type_script = "uid://bc4le1c4l6jst"
-
-[sub_resource type="Resource" id="Resource_310n5"]
-script = ExtResource("4_dxj0v")
-CategoryAmount = Dictionary[int, float]({
-0: 0.0
 })
 metadata/_custom_type_script = "uid://bc4le1c4l6jst"
 
@@ -42,33 +34,28 @@ grow_vertical = 2
 color = Color(0.24524066, 0.16168422, 0.027952198, 1)
 
 [node name="Content" type="Control" parent="ColorRect" unique_id=1640171982]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="TextureRect" type="TextureRect" parent="ColorRect/Content" unique_id=218517119]
+[node name="Salut" parent="ColorRect/Content" unique_id=304791003 instance=ExtResource("3_gdfec")]
+z_index = 2
 layout_mode = 0
-offset_left = 1830.0
-offset_top = 992.0
-offset_right = 2137.0
-offset_bottom = 1417.0
-texture = ExtResource("1_eblyu")
+offset_left = 4367.0
+offset_top = 4307.0
+offset_right = 4431.0
+offset_bottom = 4371.0
+Actions = [SubResource("Resource_dxj0v")]
 
-[node name="TextureRect2" type="TextureRect" parent="ColorRect/Content" unique_id=1149080327]
+[node name="Skill" parent="ColorRect/Content/Salut" unique_id=135230773 instance=ExtResource("3_gdfec")]
 layout_mode = 0
-offset_left = 3193.0
-offset_top = 897.0
-offset_right = 3500.0
-offset_bottom = 1322.0
-texture = ExtResource("1_eblyu")
-
-[node name="TextureRect3" type="TextureRect" parent="ColorRect/Content" unique_id=1733967927]
-layout_mode = 0
-offset_left = 2759.0
-offset_top = 1505.0
-offset_right = 3066.0
-offset_bottom = 1930.0
-texture = ExtResource("1_eblyu")
+offset_left = -214.0
+offset_top = -203.0
+offset_right = -150.0
+offset_bottom = -139.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2092906950]
 
@@ -102,17 +89,3 @@ step = 0.01
 value = 0.1
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1497504373]
-
-[node name="Salut" parent="." unique_id=304791003 instance=ExtResource("3_gdfec")]
-offset_left = 227.0
-offset_top = 111.0
-offset_right = 291.0
-offset_bottom = 175.0
-Actions = [SubResource("Resource_dxj0v")]
-
-[node name="Bonjour" parent="Salut" unique_id=972868041 instance=ExtResource("3_gdfec")]
-layout_mode = 0
-offset_top = -239.0
-offset_right = 64.0
-offset_bottom = -175.0
-Actions = [SubResource("Resource_310n5")]

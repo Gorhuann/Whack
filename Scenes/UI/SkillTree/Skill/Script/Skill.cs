@@ -72,7 +72,7 @@ public partial class Skill : TextureButton
         if (_previousSkill == null) return;
         if (_line.Points.Length > 1)
             _line.RemovePoint(1);
-        _line.AddPoint(new Vector2(_previousSkill.GlobalPosition.X - GlobalPosition.X, _previousSkill.Position.Y - GlobalPosition.Y));
+        _line.AddPoint(new Vector2(_previousSkill.GlobalPosition.X - GlobalPosition.X, _previousSkill.GlobalPosition.Y - GlobalPosition.Y));
     }
 
     private void CreateLine()

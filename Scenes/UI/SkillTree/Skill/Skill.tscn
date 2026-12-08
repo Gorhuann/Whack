@@ -13,7 +13,7 @@ LockedColor = NodePath("ColorRect")
 _line = NodePath("Line2D")
 
 [node name="Line2D" type="Line2D" parent="." unique_id=1945033822]
-z_index = -1
+z_index = -2
 position = Vector2(32, 32)
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1827556371]
