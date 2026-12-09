@@ -30,10 +30,8 @@ public partial class Hammer : Node2D
 
 	public override void _UnhandledInput(InputEvent @event)
 	{
-		if (Input.IsActionPressed("mouse_left"))
-		{
+		if (Input.IsActionJustPressed("mouse_left"))
 			Hit();
-		}
 	}
 
 	private void Hit()

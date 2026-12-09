@@ -8,7 +8,7 @@ public partial class Knight : AbstractMole
     
     protected override void OnHit(Node viewport, InputEvent evt, int shapeId)
     {
-        if (!Input.IsActionPressed("mouse_left")) return;
+        if (!Input.IsActionJustPressed("mouse_left")) return;
         
         if(_isShieldOn)
             _isShieldOn = !_isShieldOn;

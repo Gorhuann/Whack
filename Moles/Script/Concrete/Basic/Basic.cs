@@ -12,7 +12,7 @@ public partial class Basic : AbstractMole
 
     protected override void OnHit(Node viewport, InputEvent evt, int shapeId)
     {
-        if (Input.IsActionPressed("mouse_left"))
+        if (Input.IsActionJustPressed("mouse_left"))
             Die();
     }
 }
