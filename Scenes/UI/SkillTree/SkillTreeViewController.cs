@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Godot;
 
 namespace Whack.Scenes.UI.SkillTree;
@@ -16,6 +17,7 @@ public partial class SkillTreeViewController : Node2D
     public override void _Ready()
     {
         base._Ready();
+        ZoomSlider.Value = Camera.Zoom.X;
         ZoomSlider.ValueChanged += HandleZoomChanged;
         Background.GuiInput += HandleBackgroundClicked;
     }
@@ -35,6 +37,12 @@ public partial class SkillTreeViewController : Node2D
         
         if (_StartedMovement)
             Camera.GlobalPosition += _startMousePosition - GetGlobalMousePosition();
+
+        if (@event.IsActionPressed("mouse_scroll_up"))
+            ZoomSlider.Value += 0.1;
+
+        if (@event.IsActionPressed("mouse_scroll_down"))
+            ZoomSlider.Value -= 0.1;
     }
 
     private void HandleZoomChanged(double value)
