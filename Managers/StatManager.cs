@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using Godot;
 using Whack.Scenes.UI.SkillTree.Skill;
 using Whack.Scenes.UI.Stat.Script;
@@ -9,7 +10,7 @@ public partial class StatManager : Node
 {
     public static StatManager Instance;
 
-    public StatResource StatResource { get; private set; }
+    public StatResource Stat { get; private set; }
 
     public override void _Ready()
     {
@@ -19,15 +20,15 @@ public partial class StatManager : Node
 
     public void SetupStatResource(StatResource newStatResource)
     {
-        StatResource = newStatResource;
+        Stat = newStatResource;
     }
 
     public void IncreaseMoney()
     {
-        StatResource.Amount[StatCategory.Money] = (float)Math.Round(StatResource.Amount[StatCategory.Money]
-                                                                    + StatResource.Amount[StatCategory.BaseMultiplier]
-                                                                    * StatResource.Amount[StatCategory.HammerMultiplier]
-                                                                    * StatResource.Amount[StatCategory.MoleMultiplier], 2);
+        Stat.Amount[StatCategory.Money] = (float)Math.Round(Stat.Amount[StatCategory.Money]
+                                                                    + Stat.Amount[StatCategory.BaseMultiplier]
+                                                                    * Stat.Amount[StatCategory.HammerMultiplier]
+                                                                    * Stat.Amount[StatCategory.MoleMultiplier], 2);
     }
 
     public void ChangeStat(SkillVerb verb, StatCategory category, float amount)
@@ -35,13 +36,28 @@ public partial class StatManager : Node
         switch (verb)
         {
             case SkillVerb.Increase:
-                StatResource.Amount[category] += amount;
+                Stat.Amount[category] += amount;
                 break;
             case SkillVerb.Decrease:
-                StatResource.Amount[category] -= amount;
+                Stat.Amount[category] -= amount;
                 break;
             default:
                 throw new ArgumentOutOfRangeException(nameof(verb), verb, null);
         }
+    }
+
+    public void SaveToFile()
+    {
+        using var file = FileAccess.Open("user://save_game.dat", FileAccess.ModeFlags.Write);
+        file.StoreVar(Stat, true);
+    }
+
+    public void LoadFromFile()
+    {
+        using var file = FileAccess.Open("user://save_game.dat", FileAccess.ModeFlags.Read);
+        var newStatResource = (StatResource)file.GetVar(true);
+        
+        foreach (var key in Stat.Amount.Keys.ToList())
+            Stat.Amount[key] = newStatResource.Amount[key];
     }
 }
