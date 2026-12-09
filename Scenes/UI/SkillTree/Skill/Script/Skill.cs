@@ -1,3 +1,4 @@
+using System;
 using Godot;
 using Godot.Collections;
 using Whack.Managers;
@@ -20,6 +21,8 @@ public partial class Skill : TextureButton
     
     [Export] private Array<SkillAction> Actions { get; set; }
     
+    public event Action OnUnlocked;
+    
     private Skill _previousSkill;
 
     private int _level;
@@ -40,8 +43,11 @@ public partial class Skill : TextureButton
         if (GetParent() is Skill skill)
         {
             _previousSkill = skill;
+            _previousSkill.OnUnlocked += HandlePreviousSkillUnlocked;
             _previousSkill.ItemRectChanged += RefreshLinePoints;
             CreateLine();
+            if(!Engine.IsEditorHint())
+                SetVisible(false);
         }
 
         LockedColor.SetVisible(!_unlocked);
@@ -50,12 +56,16 @@ public partial class Skill : TextureButton
         MouseExited += HandleExited;
         Pressed += HandlePressed;
     }
-
+    
     private void HandlePressed()
     {
+        if (Engine.IsEditorHint()) return;
+        
         GD.Print($"Skill unlocked : {Name}");
+        
         if(!_unlocked) _unlocked = true;
         LockedColor.SetVisible(true);
+        OnUnlocked?.Invoke();
 
         foreach (var categoryAmount in Actions[_level].CategoryAmount)
             StatManager.Instance.ChangeStat(Actions[_level].Verb, categoryAmount.Key, categoryAmount.Value);
@@ -63,6 +73,8 @@ public partial class Skill : TextureButton
         _level++;
     }
 
+    private void HandlePreviousSkillUnlocked() => SetVisible(true);
+    
     private void HandleHover() => LockedColor.SetVisible(false);
 
     private void HandleExited() => LockedColor.SetVisible(!_unlocked);
