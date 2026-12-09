@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://so6yaq2xqqm0"
-path="res://.godot/imported/trou_haut.png-7f9c8208365c9aa57b9604ab33371c58.ctex"
+uid="uid://cqb4xa0igcg67"
+path="res://.godot/imported/trou_bas.png-e2d43be80f64f2ed57ecfb7ca2141542.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Scenes/MoleMachine/Textures/trou_haut.png"
-dest_files=["res://.godot/imported/trou_haut.png-7f9c8208365c9aa57b9604ab33371c58.ctex"]
+source_file="res://Scenes/Holes/Textures/trou_bas.png"
+dest_files=["res://.godot/imported/trou_bas.png-e2d43be80f64f2ed57ecfb7ca2141542.ctex"]
 
 [params]
 
