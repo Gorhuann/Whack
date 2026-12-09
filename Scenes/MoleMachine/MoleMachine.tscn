@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://ctsxa6n741mci" path="res://Scenes/UI/SkillTree/SkillTree.tscn" id="4_dv8yl"]
 [ext_resource type="Script" uid="uid://bq4ide7ell04w" path="res://Scenes/MoleMachine/Script/NavigateButton.cs" id="5_jgxid"]
 [ext_resource type="PackedScene" uid="uid://baslgmrs8uqbc" path="res://Scenes/UI/Stat/Stat.tscn" id="5_jsysk"]
+[ext_resource type="Script" uid="uid://bewj8pylgrmyp" path="res://Scenes/MoleMachine/Script/SaveButton.cs" id="6_1tjwe"]
+[ext_resource type="Script" uid="uid://cvy3wq06jb8e0" path="res://Scenes/MoleMachine/Script/LoadButton.cs" id="7_eqetk"]
 
 [node name="MoleMachine" type="Node2D" unique_id=104650665 node_paths=PackedStringArray("Holes")]
 script = ExtResource("1_jr1cq")
@@ -87,3 +89,22 @@ text = "Statistic"
 script = ExtResource("5_jgxid")
 IsPopup = true
 SceneToGo = ExtResource("5_jsysk")
+
+[node name="Save" type="Button" parent="." unique_id=623866874]
+offset_left = 424.0
+offset_top = 201.0
+offset_right = 555.0
+offset_bottom = 254.0
+theme_override_font_sizes/font_size = 32
+text = "Save
+"
+script = ExtResource("6_1tjwe")
+
+[node name="Load" type="Button" parent="." unique_id=698090675]
+offset_left = 424.0
+offset_top = 266.0
+offset_right = 555.0
+offset_bottom = 319.0
+theme_override_font_sizes/font_size = 32
+text = "Load"
+script = ExtResource("7_eqetk")

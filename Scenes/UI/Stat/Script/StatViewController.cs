@@ -19,12 +19,12 @@ public partial class StatViewController : Node
     {
         base._Ready();
         
-        Money.SetText(StatManager.StatResource.Amount[StatCategory.Money].ToString());
-        MoleKilled.SetText(StatManager.StatResource.Amount[StatCategory.MoleKilled].ToString());
-        BestCombo.SetText(StatManager.StatResource.Amount[StatCategory.BestCombo].ToString());
-        LastCombo.SetText(StatManager.StatResource.Amount[StatCategory.LastCombo].ToString());
-        BaseMultiplier.SetText(StatManager.StatResource.Amount[StatCategory.BaseMultiplier].ToString());
-        HammerMultiplier.SetText(StatManager.StatResource.Amount[StatCategory.HammerMultiplier].ToString());
-        MoleMultiplier.SetText(StatManager.StatResource.Amount[StatCategory.MoleMultiplier].ToString());
+        Money.SetText(StatManager.Stat.Amount[StatCategory.Money].ToString());
+        MoleKilled.SetText(StatManager.Stat.Amount[StatCategory.MoleKilled].ToString());
+        BestCombo.SetText(StatManager.Stat.Amount[StatCategory.BestCombo].ToString());
+        LastCombo.SetText(StatManager.Stat.Amount[StatCategory.LastCombo].ToString());
+        BaseMultiplier.SetText(StatManager.Stat.Amount[StatCategory.BaseMultiplier].ToString());
+        HammerMultiplier.SetText(StatManager.Stat.Amount[StatCategory.HammerMultiplier].ToString());
+        MoleMultiplier.SetText(StatManager.Stat.Amount[StatCategory.MoleMultiplier].ToString());
     }
 }
